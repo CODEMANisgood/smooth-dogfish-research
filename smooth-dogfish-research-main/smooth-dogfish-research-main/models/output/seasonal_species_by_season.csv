@@ -1,0 +1,17 @@
+season,features,model,poisson_deviance,AUROC,AUPRC
+SP,abiotic only,NB GLM,4.171,0.919,0.851
+SP,abiotic only,XGBoost,3.693,0.921,0.853
+SP,+ seasonal species,NB GLM,4.041,0.919,0.845
+SP,+ seasonal species,XGBoost,3.695,0.922,0.852
+SP,+ year-round species,NB GLM,4.101,0.925,0.858
+SP,+ year-round species,XGBoost,3.33,0.929,0.864
+SP,+ all species,NB GLM,4.105,0.924,0.851
+SP,+ all species,XGBoost,3.361,0.929,0.863
+FA,abiotic only,NB GLM,10.768,0.797,0.856
+FA,abiotic only,XGBoost,8.044,0.826,0.894
+FA,+ seasonal species,NB GLM,10.475,0.802,0.868
+FA,+ seasonal species,XGBoost,8.005,0.833,0.897
+FA,+ year-round species,NB GLM,9.819,0.814,0.874
+FA,+ year-round species,XGBoost,7.795,0.832,0.898
+FA,+ all species,NB GLM,9.606,0.818,0.883
+FA,+ all species,XGBoost,7.747,0.836,0.901

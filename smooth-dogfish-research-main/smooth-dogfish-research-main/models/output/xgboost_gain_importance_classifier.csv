@@ -1,0 +1,111 @@
+model,feature,gain,total_gain,n_splits,gain_share_pct
+present | location,zone_4,10.388,945.352,91.0,4.299
+present | location,zone_1,9.535,533.975,56.0,2.428
+present | location,sed_S,4.646,357.706,77.0,1.627
+present | location,depth,4.608,7685.712,1668.0,34.95
+present | location,zone_2,3.9,128.69,33.0,0.585
+present | location,zone_3,3.772,196.155,52.0,0.892
+present | location,lon,3.494,6355.757,1819.0,28.902
+present | location,lat,3.151,5435.017,1725.0,24.715
+present | location,sed_M,2.971,234.709,79.0,1.067
+present | location,sed_T,2.102,117.728,56.0,0.535
+present | location + season,doy,31.696,47036.57,1484.0,67.732
+present | location + season,zone_1,18.122,543.668,30.0,0.783
+present | location + season,zone_4,13.98,1453.882,104.0,2.094
+present | location + season,is_fall,9.897,781.886,79.0,1.126
+present | location + season,depth,7.466,8339.272,1117.0,12.008
+present | location + season,lon,5.221,6395.672,1225.0,9.21
+present | location + season,sed_S,4.584,343.788,75.0,0.495
+present | location + season,zone_3,4.443,88.87,20.0,0.128
+present | location + season,lat,4.395,4109.593,935.0,5.918
+present | location + season,sed_M,4.107,201.266,49.0,0.29
+present | location + season,sed_T,3.239,100.408,31.0,0.145
+present | location + season,zone_2,2.789,50.205,18.0,0.072
+present | all factors,st,50.512,14294.891,283.0,15.215
+present | all factors,doy,35.694,21487.77,602.0,22.871
+present | all factors,bt,32.907,10563.093,321.0,11.243
+present | all factors,zone_1,25.472,1146.222,45.0,1.22
+present | all factors,year,21.995,8336.181,379.0,8.873
+present | all factors,zone_4,19.711,2089.363,106.0,2.224
+present | all factors,l_SCUP,18.006,7292.493,405.0,7.762
+present | all factors,depth,16.185,6603.442,408.0,7.029
+present | all factors,is_fall,15.059,406.598,27.0,0.433
+present | all factors,sed_S,12.672,329.467,26.0,0.351
+present | all factors,l_STRIPEDSR,12.345,2382.59,193.0,2.536
+present | all factors,zone_3,11.935,131.285,11.0,0.14
+present | all factors,l_SPOTTEDHAKE,11.194,917.875,82.0,0.977
+present | all factors,l_BSB,10.878,750.584,69.0,0.799
+present | all factors,l_NORTHERNSR,9.082,1117.104,123.0,1.189
+present | all factors,lon,8.732,3842.172,440.0,4.089
+present | all factors,lat,8.552,2608.349,305.0,2.776
+present | all factors,sed_M,6.877,75.647,11.0,0.081
+present | all factors,zone_2,6.505,45.532,7.0,0.048
+present | all factors,l_WINTERFL,6.244,1329.881,213.0,1.415
+present | all factors,l_LITTLESKATE,6.206,955.8,154.0,1.017
+present | all factors,dur,6.054,484.317,80.0,0.515
+present | all factors,hour,5.815,1599.1,275.0,1.702
+present | all factors,l_RCR,5.662,277.438,49.0,0.295
+present | all factors,sed_T,5.564,116.852,21.0,0.124
+present | all factors,l_BUTTERFISH,5.473,1242.415,227.0,1.322
+present | all factors,bs,5.438,793.934,146.0,0.845
+present | all factors,ss,5.221,730.924,140.0,0.778
+present | all factors,l_REDHAKE,5.159,371.439,72.0,0.395
+present | all factors,l_FOURSPOTFL,5.08,553.72,109.0,0.589
+present | all factors,l_SILVERHAKE,5.038,216.626,43.0,0.231
+present | all factors,l_WINDOWPANEFL,4.829,507.074,105.0,0.54
+present | all factors,l_SUMMERFL,4.046,352.029,87.0,0.375
+high | location,zone_4,20.7,1697.396,82.0,8.332
+high | location,zone_1,4.563,214.469,47.0,1.053
+high | location,zone_3,4.37,170.442,39.0,0.837
+high | location,depth,4.02,5603.486,1394.0,27.507
+high | location,sed_S,3.986,370.744,93.0,1.82
+high | location,lon,3.624,6299.295,1738.0,30.922
+high | location,zone_2,3.239,174.903,54.0,0.859
+high | location,sed_M,3.172,218.848,69.0,1.074
+high | location,lat,3.167,5517.543,1742.0,27.085
+high | location,sed_T,2.266,104.227,46.0,0.512
+high | location + season,zone_4,30.108,1475.272,49.0,3.054
+high | location + season,doy,20.56,28680.969,1395.0,59.372
+high | location + season,is_fall,10.2,560.993,55.0,1.161
+high | location + season,depth,7.229,6679.352,924.0,13.827
+high | location + season,zone_1,6.17,197.425,32.0,0.409
+high | location + season,sed_S,5.103,341.906,67.0,0.708
+high | location + season,lon,4.62,5391.479,1167.0,11.161
+high | location + season,lat,4.311,4495.931,1043.0,9.307
+high | location + season,zone_3,3.521,88.019,25.0,0.182
+high | location + season,zone_2,3.213,99.593,31.0,0.206
+high | location + season,sed_M,2.819,183.208,65.0,0.379
+high | location + season,sed_T,2.398,112.693,47.0,0.233
+high | all factors,st,66.035,11820.213,179.0,16.564
+high | all factors,doy,30.724,11675.118,380.0,16.36
+high | all factors,year,30.424,10982.896,361.0,15.39
+high | all factors,zone_4,29.84,1641.213,55.0,2.3
+high | all factors,zone_1,17.616,422.782,24.0,0.592
+high | all factors,bt,17.6,5315.292,302.0,7.448
+high | all factors,depth,15.216,5538.538,364.0,7.761
+high | all factors,sed_S,14.88,282.714,19.0,0.396
+high | all factors,l_BSB,10.971,976.417,89.0,1.368
+high | all factors,l_SCUP,10.13,3373.38,333.0,4.727
+high | all factors,l_STRIPEDSR,9.626,2271.776,236.0,3.183
+high | all factors,l_LITTLESKATE,8.936,965.104,108.0,1.352
+high | all factors,lon,8.872,3353.744,378.0,4.7
+high | all factors,l_SPOTTEDHAKE,8.544,1367.108,160.0,1.916
+high | all factors,l_WINTERFL,7.967,1083.522,136.0,1.518
+high | all factors,is_fall,7.781,46.689,6.0,0.065
+high | all factors,l_NORTHERNSR,7.192,906.133,126.0,1.27
+high | all factors,lat,6.833,2466.584,361.0,3.456
+high | all factors,hour,6.473,1728.409,267.0,2.422
+high | all factors,sed_M,6.163,61.632,10.0,0.086
+high | all factors,zone_3,5.512,121.273,22.0,0.17
+high | all factors,zone_2,5.472,32.831,6.0,0.046
+high | all factors,l_FOURSPOTFL,5.15,432.628,84.0,0.606
+high | all factors,ss,5.074,887.883,175.0,1.244
+high | all factors,l_WINDOWPANEFL,4.957,555.17,112.0,0.778
+high | all factors,bs,4.945,598.399,121.0,0.839
+high | all factors,l_SUMMERFL,4.863,330.679,68.0,0.463
+high | all factors,l_RCR,4.797,259.012,54.0,0.363
+high | all factors,l_BUTTERFISH,4.644,724.442,156.0,1.015
+high | all factors,l_SILVERHAKE,4.614,484.422,105.0,0.679
+high | all factors,dur,4.608,82.943,18.0,0.116
+high | all factors,l_REDHAKE,4.075,529.698,130.0,0.742
+high | all factors,sed_T,3.924,43.16,11.0,0.06

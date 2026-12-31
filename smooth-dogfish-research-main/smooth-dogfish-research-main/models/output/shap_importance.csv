@@ -1,0 +1,30 @@
+feature,xgboost_mean_abs_shap,lightgbm_mean_abs_shap,xgboost_share_pct,lightgbm_share_pct
+day of year,0.582,0.653,21.162,23.738
+bottom temp,0.386,0.568,14.035,20.635
+scup,0.348,0.302,12.659,10.957
+surface temp,0.266,0.218,9.683,7.908
+year,0.262,0.216,9.526,7.848
+depth,0.197,0.171,7.167,6.205
+latitude,0.098,0.088,3.568,3.181
+northernsr,0.084,0.058,3.066,2.108
+stripedsr,0.081,0.066,2.954,2.384
+winterfl,0.067,0.05,2.435,1.828
+spottedhake,0.066,0.05,2.415,1.802
+longitude,0.051,0.06,1.838,2.167
+bsb,0.05,0.044,1.818,1.614
+hour of tow,0.042,0.034,1.512,1.225
+windowpanefl,0.028,0.024,1.002,0.884
+littleskate,0.024,0.02,0.889,0.736
+butterfish,0.015,0.018,0.54,0.638
+fourspotfl,0.014,0.009,0.519,0.343
+tow length,0.014,0.009,0.497,0.315
+surface salinity,0.013,0.014,0.464,0.51
+redhake,0.013,0.017,0.464,0.621
+rcr,0.011,0.018,0.393,0.656
+summerfl,0.01,0.009,0.347,0.323
+bottom salinity,0.009,0.014,0.327,0.51
+silverhake,0.007,0.005,0.272,0.195
+sediment sand,0.006,0.008,0.205,0.283
+season (fall),0.004,0.007,0.163,0.241
+sediment mud,0.002,0.002,0.057,0.078
+sediment transitional,0.001,0.002,0.023,0.071

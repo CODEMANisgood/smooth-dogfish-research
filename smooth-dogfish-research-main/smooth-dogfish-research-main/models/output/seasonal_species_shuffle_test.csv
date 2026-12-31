@@ -1,0 +1,5 @@
+species shuffled,shuffled,deviance_increase,sd,pct_worse
+seasonal species,across all tows,0.197,0.095,1.918
+seasonal species,within season only,0.256,0.086,2.494
+year-round species,across all tows,1.652,0.272,16.069
+year-round species,within season only,1.525,0.411,14.829

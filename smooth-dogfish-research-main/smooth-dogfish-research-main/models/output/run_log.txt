@@ -1,0 +1,110 @@
+Tows used: 5222 (1992-2022), SMD present in 47%, mean 4.01/tow
+  CV       Baseline (season mean)           done
+  CV       NB GLM                           done
+  CV       NB GAM                           done
+  CV       Random forest                    done
+  CV       LightGBM                         done
+  CV       XGBoost                          done
+  CV       NB GAM (abiotic only)            done
+  CV       LightGBM (abiotic only)          done
+  CV       XGBoost (abiotic only)           done
+  forward  Baseline (season mean)           done
+  forward  NB GLM                           done
+  forward  NB GAM                           done
+  forward  Random forest                    done
+  forward  LightGBM                         done
+  forward  XGBoost                          done
+  forward  NB GAM (abiotic only)            done
+  forward  LightGBM (abiotic only)          done
+  forward  XGBoost (abiotic only)           done
+                  model               test  poisson_deviance  rmse_log1p  spearman_tow  annual_index_r  AUROC  AUPRC  precision  recall    F1
+ Baseline (season mean) leave-years-out CV            10.425       1.262         0.215           0.469  0.618  0.550      0.466   1.000 0.636
+                 NB GLM leave-years-out CV             6.290       0.868         0.714           0.878  0.890  0.866      0.683   0.928 0.787
+                 NB GAM leave-years-out CV             6.206       0.862         0.716           0.888  0.891  0.867      0.686   0.934 0.791
+          Random forest leave-years-out CV             5.128       0.823         0.740           0.904  0.900  0.877      0.669   0.963 0.789
+               LightGBM leave-years-out CV             5.160       0.773         0.739           0.912  0.898  0.879      0.678   0.947 0.790
+                XGBoost leave-years-out CV             5.281       0.811         0.728           0.904  0.893  0.871      0.672   0.956 0.789
+  NB GAM (abiotic only) leave-years-out CV             6.445       0.887         0.705           0.863  0.887  0.860      0.688   0.947 0.797
+LightGBM (abiotic only) leave-years-out CV             5.324       0.786         0.734           0.904  0.895  0.876      0.669   0.945 0.784
+ XGBoost (abiotic only) leave-years-out CV             5.445       0.819         0.726           0.896  0.892  0.870      0.659   0.950 0.778
+ Baseline (season mean)  forward 2017-2022            21.615       1.182         0.481           0.785  0.726  0.815      0.690   1.000 0.817
+                 NB GLM  forward 2017-2022            12.996       1.016         0.676           0.744  0.904  0.946      0.828   0.979 0.897
+                 NB GAM  forward 2017-2022            12.421       0.997         0.691           0.821  0.909  0.950      0.828   0.984 0.900
+          Random forest  forward 2017-2022             9.731       0.905         0.743           0.946  0.917  0.953      0.827   0.984 0.899
+               LightGBM  forward 2017-2022            10.581       0.861         0.750           0.937  0.918  0.957      0.856   0.956 0.903
+                XGBoost  forward 2017-2022            10.331       0.881         0.737           0.939  0.916  0.953      0.838   0.973 0.901
+  NB GAM (abiotic only)  forward 2017-2022            11.959       0.999         0.674           0.961  0.892  0.937      0.845   0.973 0.904
+LightGBM (abiotic only)  forward 2017-2022            10.805       0.884         0.733           0.937  0.910  0.952      0.857   0.949 0.901
+ XGBoost (abiotic only)  forward 2017-2022            10.563       0.898         0.725           0.941  0.909  0.950      0.857   0.949 0.901
+
+LightGBM permutation importance (drop in fit when shuffled):
+      feature  importance     sd
+          doy      7.9168 0.6825
+           bt      4.5167 0.3535
+           st      1.2341 0.2213
+       l_SCUP      1.0565 0.2325
+        depth      0.6016 0.2662
+          lat      0.5652 0.1444
+  l_STRIPEDSR      0.3709 0.1714
+          lon      0.2138 0.1043
+         hour      0.1425 0.1493
+l_SPOTTEDHAKE      0.1261 0.1118
+ l_NORTHERNSR      0.0791 0.1087
+ l_FOURSPOTFL      0.0748 0.0381
+   l_WINTERFL      0.0691 0.0320
+           bs      0.0582 0.0560
+ l_SILVERHAKE      0.0321 0.0108
+
+XGBoost top features by gain:
+      feature    gain  total_gain  n_splits  gain_share_pct
+           st 271.549   94770.711     349.0           9.879
+         year 260.583  126903.859     487.0          13.229
+          doy 255.465  202328.172     792.0          21.091
+        l_BSB 175.051   32209.412     184.0           3.358
+ l_NORTHERNSR 136.834   47891.973     350.0           4.992
+   l_WINTERFL 111.165   23678.088     213.0           2.468
+           bt 108.868   81541.867     749.0           8.500
+        sed_S 100.057    3401.936      34.0           0.355
+        depth  98.804   76869.516     778.0           8.013
+       l_SCUP  91.077   69673.875     765.0           7.263
+l_SPOTTEDHAKE  82.481   18723.156     227.0           1.952
+  l_STRIPEDSR  70.574   25618.451     363.0           2.671
+         hour  70.048   21014.523     300.0           2.191
+          dur  61.079    7146.223     117.0           0.745
+      is_fall  59.929    1018.788      17.0           0.106
+
+NB GLM coefficients (continuous terms standardised):
+                       coef  rate_ratio  p_value
+Intercept           -3.1266      0.0439   0.0000
+C(season)[T.SP]      6.4113    608.7096   0.0000
+C(sed)[T.S]          0.3289      1.3895   0.0002
+C(sed)[T.T]          0.0170      1.0171   0.7877
+bt                   3.7585     42.8820   0.0000
+C(season)[T.SP]:bt  -2.7602      0.0633   0.0000
+I(bt ** 2)          -0.9919      0.3709   0.0000
+st                  -0.3851      0.6804   0.0065
+bs                  -0.0125      0.9875   0.8081
+ss                   0.0756      1.0785   0.1175
+depth                0.5173      1.6775   0.0000
+I(depth ** 2)       -0.0169      0.9832   0.4886
+lat                  0.3201      1.3772   0.0000
+lon                 -0.3812      0.6831   0.0000
+doy                  1.8433      6.3172   0.0000
+C(season)[T.SP]:doy  2.4566     11.6648   0.0000
+hour                -0.0707      0.9317   0.0036
+year                 0.3800      1.4623   0.0000
+l_BUTTERFISH        -0.0019      0.9981   0.9564
+l_SCUP               0.2235      1.2505   0.0000
+l_SUMMERFL           0.0239      1.0242   0.4146
+l_BSB                0.0599      1.0617   0.0260
+l_STRIPEDSR          0.1693      1.1844   0.0000
+l_NORTHERNSR         0.0458      1.0469   0.1419
+l_WINDOWPANEFL      -0.1116      0.8944   0.0008
+l_FOURSPOTFL        -0.0307      0.9698   0.4321
+l_WINTERFL          -0.0784      0.9246   0.0929
+l_SPOTTEDHAKE        0.1098      1.1161   0.0000
+l_SILVERHAKE         0.0224      1.0227   0.5189
+l_REDHAKE            0.0664      1.0687   0.0539
+l_LITTLESKATE        0.2506      1.2849   0.0000
+l_RCR                0.0174      1.0175   0.5517
+alpha                1.7076      5.5158   0.0000

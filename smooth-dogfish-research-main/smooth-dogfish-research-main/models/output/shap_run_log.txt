@@ -1,0 +1,60 @@
+Part 1: SHAP importance (held-out tows)
+     feature  xgboost_mean_abs_shap  lightgbm_mean_abs_shap  xgboost_share_pct  lightgbm_share_pct
+ day of year                  0.582                   0.653             21.162              23.738
+ bottom temp                  0.386                   0.568             14.035              20.635
+        scup                  0.348                   0.302             12.659              10.957
+surface temp                  0.266                   0.218              9.683               7.908
+        year                  0.262                   0.216              9.526               7.848
+       depth                  0.197                   0.171              7.167               6.205
+    latitude                  0.098                   0.088              3.568               3.181
+  northernsr                  0.084                   0.058              3.066               2.108
+   stripedsr                  0.081                   0.066              2.954               2.384
+    winterfl                  0.067                   0.050              2.435               1.828
+ spottedhake                  0.066                   0.050              2.415               1.802
+   longitude                  0.051                   0.060              1.838               2.167
+         bsb                  0.050                   0.044              1.818               1.614
+ hour of tow                  0.042                   0.034              1.512               1.225
+windowpanefl                  0.028                   0.024              1.002               0.884
+
+Part 2-3: shape and interaction share (XGBoost)
+     feature  mean_abs_shap  main_effect  interaction_part  interaction_share_pct  straight_line_R2_of_main_effect
+ day of year          0.582        0.614             0.195                 24.074                            0.628
+ bottom temp          0.386        0.400             0.134                 25.091                            0.780
+        scup          0.348        0.351             0.160                 31.295                            0.958
+surface temp          0.266        0.273             0.105                 27.699                            0.712
+        year          0.262        0.308             0.180                 36.891                            0.882
+       depth          0.197        0.197             0.127                 39.139                            0.916
+    latitude          0.098        0.104             0.077                 42.437                            0.304
+  northernsr          0.084        0.091             0.054                 37.106                            0.894
+   stripedsr          0.081        0.083             0.052                 38.446                            0.851
+    winterfl          0.067        0.073             0.057                 43.955                            0.164
+ spottedhake          0.066        0.070             0.051                 42.055                            0.918
+   longitude          0.051        0.048             0.057                 54.477                            0.309
+         bsb          0.050        0.058             0.044                 43.076                            0.828
+ hour of tow          0.042        0.047             0.035                 43.045                            0.392
+windowpanefl          0.028        0.032             0.027                 45.968                            0.002
+
+Top interaction pairs
+                      pair  mean_abs_interaction
+        day of year x year                0.0773
+        day of year x scup                0.0694
+        bottom temp x year                0.0451
+               year x scup                0.0441
+ bottom temp x day of year                0.0441
+              depth x year                0.0363
+       surface temp x scup                0.0358
+              depth x scup                0.0349
+       surface temp x year                0.0301
+       depth x day of year                0.0293
+       bottom temp x depth                0.0250
+bottom temp x surface temp                0.0245
+
+Overall: main effects 2.90, interactions 1.56 (sum of mean |SHAP|)
+
+Part 4: where the gain comes from (leave-years-out CV)
+                                         model  poisson_deviance  rmse_log1p  AUROC    F1
+                       NB GLM (straight lines)             6.290       0.868  0.890 0.787
+                        NB GAM (smooth curves)             6.206       0.862  0.891 0.791
+XGBoost depth 1 (free curves, no interactions)             5.666       0.855  0.878 0.783
+     XGBoost depth 2 (+ pairwise interactions)             5.710       0.876  0.879 0.779
+           XGBoost depth 4 (model used so far)             5.281       0.811  0.893 0.789

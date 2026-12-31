@@ -1,0 +1,156 @@
+Tows: 5222; median catch all tows = 0; median of tows with dogfish = 4; 'high' = more than that (recomputed from training years in each test)
+  present  location           leave-years-out CV done
+  present  location           forward 2017-2022 done
+  present  location + season  leave-years-out CV done
+  present  location + season  forward 2017-2022 done
+  present  all factors        leave-years-out CV done
+  present  all factors        forward 2017-2022 done
+  high     location           leave-years-out CV done
+  high     location           forward 2017-2022 done
+  high     location + season  leave-years-out CV done
+  high     location + season  forward 2017-2022 done
+  high     all factors        leave-years-out CV done
+  high     all factors        forward 2017-2022 done
+              test  target          features               model  AUROC  AUPRC  precision  recall    F1  share_positive
+leave-years-out CV present          location Logistic regression  0.624  0.551      0.553   0.622 0.585           0.466
+leave-years-out CV present          location        Logistic GAM  0.631  0.562      0.555   0.651 0.599           0.466
+leave-years-out CV present          location       Random forest  0.628  0.568      0.553   0.627 0.588           0.466
+leave-years-out CV present          location            LightGBM  0.629  0.567      0.549   0.650 0.595           0.466
+leave-years-out CV present          location             XGBoost  0.628  0.567      0.549   0.662 0.600           0.466
+ forward 2017-2022 present          location Logistic regression  0.606  0.754      0.738   0.534 0.619           0.690
+ forward 2017-2022 present          location        Logistic GAM  0.608  0.760      0.752   0.590 0.661           0.690
+ forward 2017-2022 present          location       Random forest  0.624  0.779      0.758   0.571 0.651           0.690
+ forward 2017-2022 present          location            LightGBM  0.605  0.748      0.751   0.573 0.650           0.690
+ forward 2017-2022 present          location             XGBoost  0.611  0.752      0.751   0.571 0.649           0.690
+leave-years-out CV present location + season Logistic regression  0.859  0.812      0.724   0.836 0.776           0.466
+leave-years-out CV present location + season        Logistic GAM  0.860  0.814      0.719   0.846 0.778           0.466
+leave-years-out CV present location + season       Random forest  0.859  0.819      0.726   0.821 0.770           0.466
+leave-years-out CV present location + season            LightGBM  0.864  0.825      0.728   0.837 0.779           0.466
+leave-years-out CV present location + season             XGBoost  0.865  0.824      0.725   0.846 0.781           0.466
+ forward 2017-2022 present location + season Logistic regression  0.881  0.928      0.902   0.748 0.818           0.690
+ forward 2017-2022 present location + season        Logistic GAM  0.883  0.931      0.893   0.757 0.820           0.690
+ forward 2017-2022 present location + season       Random forest  0.891  0.943      0.914   0.739 0.818           0.690
+ forward 2017-2022 present location + season            LightGBM  0.887  0.939      0.902   0.738 0.812           0.690
+ forward 2017-2022 present location + season             XGBoost  0.891  0.940      0.903   0.746 0.817           0.690
+leave-years-out CV present       all factors Logistic regression  0.896  0.871      0.776   0.837 0.805           0.466
+leave-years-out CV present       all factors        Logistic GAM  0.898  0.877      0.771   0.842 0.805           0.466
+leave-years-out CV present       all factors       Random forest  0.910  0.894      0.783   0.850 0.815           0.466
+leave-years-out CV present       all factors            LightGBM  0.911  0.896      0.790   0.833 0.811           0.466
+leave-years-out CV present       all factors             XGBoost  0.911  0.896      0.789   0.837 0.812           0.466
+ forward 2017-2022 present       all factors Logistic regression  0.895  0.940      0.846   0.941 0.891           0.690
+ forward 2017-2022 present       all factors        Logistic GAM  0.890  0.938      0.847   0.949 0.895           0.690
+ forward 2017-2022 present       all factors       Random forest  0.930  0.964      0.881   0.922 0.901           0.690
+ forward 2017-2022 present       all factors            LightGBM  0.930  0.965      0.883   0.927 0.905           0.690
+ forward 2017-2022 present       all factors             XGBoost  0.932  0.966      0.887   0.931 0.908           0.690
+leave-years-out CV    high          location Logistic regression  0.638  0.309      0.290   0.626 0.396           0.219
+leave-years-out CV    high          location        Logistic GAM  0.649  0.317      0.290   0.671 0.405           0.219
+leave-years-out CV    high          location       Random forest  0.641  0.321      0.290   0.606 0.393           0.219
+leave-years-out CV    high          location            LightGBM  0.655  0.329      0.296   0.636 0.404           0.219
+leave-years-out CV    high          location             XGBoost  0.660  0.334      0.295   0.654 0.407           0.219
+ forward 2017-2022    high          location Logistic regression  0.609  0.545      0.555   0.528 0.541           0.459
+ forward 2017-2022    high          location        Logistic GAM  0.618  0.549      0.549   0.525 0.537           0.459
+ forward 2017-2022    high          location       Random forest  0.635  0.575      0.579   0.549 0.564           0.459
+ forward 2017-2022    high          location            LightGBM  0.643  0.566      0.573   0.547 0.559           0.459
+ forward 2017-2022    high          location             XGBoost  0.640  0.560      0.561   0.539 0.550           0.459
+leave-years-out CV    high location + season Logistic regression  0.832  0.530      0.405   0.863 0.551           0.219
+leave-years-out CV    high location + season        Logistic GAM  0.836  0.537      0.412   0.871 0.559           0.219
+leave-years-out CV    high location + season       Random forest  0.842  0.547      0.428   0.852 0.570           0.219
+leave-years-out CV    high location + season            LightGBM  0.846  0.552      0.434   0.829 0.570           0.219
+leave-years-out CV    high location + season             XGBoost  0.847  0.554      0.430   0.846 0.570           0.219
+ forward 2017-2022    high location + season Logistic regression  0.846  0.764      0.733   0.784 0.758           0.459
+ forward 2017-2022    high location + season        Logistic GAM  0.858  0.782      0.742   0.781 0.761           0.459
+ forward 2017-2022    high location + season       Random forest  0.863  0.805      0.769   0.720 0.744           0.459
+ forward 2017-2022    high location + season            LightGBM  0.870  0.811      0.770   0.704 0.735           0.459
+ forward 2017-2022    high location + season             XGBoost  0.871  0.813      0.760   0.717 0.738           0.459
+leave-years-out CV    high       all factors Logistic regression  0.896  0.681      0.525   0.866 0.653           0.219
+leave-years-out CV    high       all factors        Logistic GAM  0.898  0.688      0.521   0.868 0.651           0.219
+leave-years-out CV    high       all factors       Random forest  0.909  0.718      0.525   0.894 0.662           0.219
+leave-years-out CV    high       all factors            LightGBM  0.910  0.724      0.572   0.844 0.682           0.219
+leave-years-out CV    high       all factors             XGBoost  0.910  0.725      0.551   0.857 0.671           0.219
+ forward 2017-2022    high       all factors Logistic regression  0.864  0.790      0.661   0.973 0.787           0.459
+ forward 2017-2022    high       all factors        Logistic GAM  0.869  0.797      0.651   0.968 0.778           0.459
+ forward 2017-2022    high       all factors       Random forest  0.903  0.842      0.669   0.987 0.797           0.459
+ forward 2017-2022    high       all factors            LightGBM  0.905  0.847      0.707   0.965 0.816           0.459
+ forward 2017-2022    high       all factors             XGBoost  0.904  0.855      0.696   0.979 0.814           0.459
+
+XGBoost top 10 features by gain:
+
+present | location
+feature   gain  total_gain  n_splits  gain_share_pct
+ zone_4 10.388     945.352      91.0           4.299
+ zone_1  9.535     533.975      56.0           2.428
+  sed_S  4.646     357.706      77.0           1.627
+  depth  4.608    7685.712    1668.0          34.950
+ zone_2  3.900     128.690      33.0           0.585
+ zone_3  3.772     196.155      52.0           0.892
+    lon  3.494    6355.757    1819.0          28.902
+    lat  3.151    5435.017    1725.0          24.715
+  sed_M  2.971     234.709      79.0           1.067
+  sed_T  2.102     117.728      56.0           0.535
+
+present | location + season
+feature   gain  total_gain  n_splits  gain_share_pct
+    doy 31.696   47036.570    1484.0          67.732
+ zone_1 18.122     543.668      30.0           0.783
+ zone_4 13.980    1453.882     104.0           2.094
+is_fall  9.897     781.886      79.0           1.126
+  depth  7.466    8339.272    1117.0          12.008
+    lon  5.221    6395.672    1225.0           9.210
+  sed_S  4.584     343.788      75.0           0.495
+ zone_3  4.443      88.870      20.0           0.128
+    lat  4.395    4109.593     935.0           5.918
+  sed_M  4.107     201.266      49.0           0.290
+
+present | all factors
+feature   gain  total_gain  n_splits  gain_share_pct
+     st 50.512   14294.891     283.0          15.215
+    doy 35.694   21487.770     602.0          22.871
+     bt 32.907   10563.093     321.0          11.243
+ zone_1 25.472    1146.222      45.0           1.220
+   year 21.995    8336.181     379.0           8.873
+ zone_4 19.711    2089.363     106.0           2.224
+ l_SCUP 18.006    7292.493     405.0           7.762
+  depth 16.185    6603.442     408.0           7.029
+is_fall 15.059     406.598      27.0           0.433
+  sed_S 12.672     329.467      26.0           0.351
+
+high | location
+feature   gain  total_gain  n_splits  gain_share_pct
+ zone_4 20.700    1697.396      82.0           8.332
+ zone_1  4.563     214.469      47.0           1.053
+ zone_3  4.370     170.442      39.0           0.837
+  depth  4.020    5603.486    1394.0          27.507
+  sed_S  3.986     370.744      93.0           1.820
+    lon  3.624    6299.295    1738.0          30.922
+ zone_2  3.239     174.903      54.0           0.859
+  sed_M  3.172     218.848      69.0           1.074
+    lat  3.167    5517.543    1742.0          27.085
+  sed_T  2.266     104.227      46.0           0.512
+
+high | location + season
+feature   gain  total_gain  n_splits  gain_share_pct
+ zone_4 30.108    1475.272      49.0           3.054
+    doy 20.560   28680.969    1395.0          59.372
+is_fall 10.200     560.993      55.0           1.161
+  depth  7.229    6679.352     924.0          13.827
+ zone_1  6.170     197.425      32.0           0.409
+  sed_S  5.103     341.906      67.0           0.708
+    lon  4.620    5391.479    1167.0          11.161
+    lat  4.311    4495.931    1043.0           9.307
+ zone_3  3.521      88.019      25.0           0.182
+ zone_2  3.213      99.593      31.0           0.206
+
+high | all factors
+feature   gain  total_gain  n_splits  gain_share_pct
+     st 66.035   11820.213     179.0          16.564
+    doy 30.724   11675.118     380.0          16.360
+   year 30.424   10982.896     361.0          15.390
+ zone_4 29.840    1641.213      55.0           2.300
+ zone_1 17.616     422.782      24.0           0.592
+     bt 17.600    5315.292     302.0           7.448
+  depth 15.216    5538.538     364.0           7.761
+  sed_S 14.880     282.714      19.0           0.396
+  l_BSB 10.971     976.417      89.0           1.368
+ l_SCUP 10.130    3373.380     333.0           4.727
+
+Wrote 129 grid cells to site_p_high_catch.csv

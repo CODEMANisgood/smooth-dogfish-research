@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smooth dogfish catch map</title>
+<meta name="claude:search" content="Interactive map of Long Island Sound showing where smooth dogfish were caught in the spring and fall trawl survey, 1984 to 2024. Pick a season, a decade and site averages or single tows; circles grow with dogfish per tow and hovering shows each site's numbers. Dark sea-green water with sand-coloured land and coral catch circles, like a fisheries atlas page.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#0c1d21);--ink:light-dark(#10262b,#eef3f1);--mut:light-dark(#4d6166,#a8bcbc);--sea:light-dark(#16444d,#123a42);--land:light-dark(#e6dcc4,#2b3b36);--coast:light-dark(#b9a982,#466058);--acc:#ff6b4a;--line:light-dark(#d8d0bd,#24414a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header,main,footer{max-width:1240px;margin:0 auto;padding:0 16px}
+header{padding-top:24px}
+h1{font:300 clamp(30px,4.6vw,50px)/1.05 "Inter Tight",Inter,sans-serif;margin:0 0 10px;max-width:22ch}
+h2{font:600 22px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 8px}
+.lede{color:var(--mut);max-width:70ch;margin:0 0 16px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:0 0 12px}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{font:600 14px Inter,sans-serif;min-height:44px;padding:0 14px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.lab{font-size:13px;color:var(--mut);margin-right:4px}
+.mapwrap{position:relative;background:var(--sea);border-radius:14px;overflow:hidden}
+svg#map{display:block;width:100%;height:auto}
+.land{fill:var(--land);stroke:var(--coast);stroke-width:.6}
+.dot{fill:var(--acc);fill-opacity:.72;stroke:#fff;stroke-opacity:.7;stroke-width:.6}
+.zero{fill:none;stroke:#cfe3e0;stroke-opacity:.45;stroke-width:.8}
+.place{font:600 12px Inter,sans-serif;fill:light-dark(#6d5f3f,#9fb3a8)}
+#tip{position:absolute;pointer-events:none;background:var(--bg);color:var(--ink);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.4;box-shadow:0 4px 18px #0005;display:none;max-width:220px}
+.key{position:absolute;left:12px;bottom:10px;color:#e9f2ef;font-size:12px;display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.key span{display:flex;flex-direction:column;align-items:center;gap:2px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px 28px;margin:22px 0}
+.fig b{display:block;font:300 40px/1 "Inter Tight",sans-serif}
+.fig small{color:var(--mut);font-size:14px}
+.rows{display:grid;gap:8px;margin:8px 0 0}
+.row{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px}
+.row i{display:block;height:14px;background:var(--acc);border-radius:3px}
+.row em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+section{border-top:1px solid var(--line);padding:20px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 40px}
+footer{color:var(--mut);font-size:13px;padding-bottom:32px}
+@media(prefers-reduced-motion:no-preference){.dot{transition:r .25s}}
+</style></head><body>
+<header>
+<h1>Smooth dogfish turn up across the whole Sound, most in deep water in fall</h1>
+<p class="lede">Each circle is a survey site, sized by the average number of smooth dogfish per 30-minute tow. Hollow rings are sites that were towed but caught none. Data: CT DEEP Long Island Sound Trawl Survey, spring and fall, 1984 to 2024 (7,328 tows).</p>
+<div class="bar">
+<div><span class="lab">Season</span><div class="seg" id="season"><button data-v="all">Both</button><button data-v="0">Spring</button><button data-v="1">Fall</button></div></div>
+<div><span class="lab">Years</span><div class="seg" id="per"><button data-v="1984-2024">All</button><button data-v="1984-1993">1984–93</button><button data-v="1994-2003">1994–03</button><button data-v="2004-2013">2004–13</button><button data-v="2014-2024">2014–24</button></div></div>
+<div><span class="lab">Show</span><div class="seg" id="view"><button data-v="site">Site averages</button><button data-v="tow">Every tow</button></div></div>
+</div>
+</header>
+<main>
+<div class="mapwrap"><svg id="map" role="img" aria-label="Map of Long Island Sound with smooth dogfish catch circles"></svg><div class="key" id="key"></div><div id="tip"></div></div>
+<div class="figs" id="figs"></div>
+<section class="cols">
+<div><h2>West, central and east Sound</h2><p class="lede" style="margin:0">Dogfish per tow for the season and years chosen above.</p><div class="rows" id="reg"></div></div>
+<div><h2>By depth zone</h2><p class="lede" style="margin:0">The survey's four depth bands, shallowest first.</p><div class="rows" id="dep"></div></div>
+</section>
+<section><h2>How to read the locations</h2>
+<p class="lede">From the mid-1990s on, each tow is placed at the midpoint of its logged start and end positions. Before that, and for a few later tows, the survey recorded only the site, so those tows sit at the centre of their 1 by 2 nautical mile survey square. Site averages pool every tow at a site in the chosen years. Spring 2014 longitudes in the workbook have a flipped sign, which this map corrects. A few counts in the workbook are fractional, kept as given.</p></section>
+</main>
+<footer>Source: DataReq_BSB,SMD,RCR_84-2024.xlsx (tow table and SMD counts). Coastline: Natural Earth 1:10m land (simplified, so small coves and islands are smoothed out). No survey in 2020.</footer>
+<script>
+{
+const $=s=>document.querySelector(s);
+const st={season:'all',per:'1984-2024',view:'site'};
+try{Object.assign(st,JSON.parse(localStorage.getItem('smdmap')||'{}'))}catch(e){}
+const X0=-73.80,X1=-71.86,Y0=40.86,Y1=41.40,K=Math.cos(41.13*Math.PI/180),S=1000;
+const px=l=>(l-X0)*K*S,py=l=>(Y1-l)*S,W=px(X1),H=py(Y0);
+const svg=$('#map');svg.setAttribute('viewBox',`0 0 ${W.toFixed(0)} ${H.toFixed(0)}`);
+const NS='http://www.w3.org/2000/svg';
+const gl=document.createElementNS(NS,'g'),gd=document.createElementNS(NS,'g');svg.append(gl,gd);
+let tows=[],land=null;
+const r1=v=>Math.sqrt(v)*3.1;
+function setBtns(){for(const id of ['season','per','view'])for(const b of document.querySelectorAll('#'+id+' button'))b.setAttribute('aria-pressed',b.dataset.v===st[id])}
+for(const id of ['season','per','view'])$('#'+id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[id]=b.dataset.v;try{localStorage.setItem('smdmap',JSON.stringify(st))}catch(e){}draw()});
+function drawLand(){
+ const d=land.coordinates.map(p=>p.map(r=>'M'+r.map(([a,b])=>px(a).toFixed(1)+' '+py(b).toFixed(1)).join('L')+'Z').join('')).join('');
+ gl.innerHTML=`<path class="land" d="${d}"/>`+[['Connecticut',-72.95,41.36],['Long Island',-72.85,40.90],['New Haven',-72.93,41.30],['New London',-72.10,41.36],['Bridgeport',-73.19,41.20],['Port Jefferson',-73.07,40.93]].map(([n,a,b])=>`<text class="place" x="${px(a)}" y="${py(b)}" text-anchor="middle">${n}</text>`).join('');
+}
+function draw(){
+ setBtns();
+ const [a,b]=st.per.split('-').map(Number);
+ const f=tows.filter(t=>t[2]>=a&&t[2]<=b&&(st.season==='all'||t[3]==+st.season));
+ let items;
+ if(st.view==='site'){
+  const m=new Map();
+  for(const t of f){let s=m.get(t[5]);if(!s){s={id:t[5],n:0,sum:0,pos:0,max:0,la:0,lo:0,dz:t[6],sed:t[7]};m.set(t[5],s)}s.n++;s.sum+=t[4];s.pos+=t[4]>0;s.max=Math.max(s.max,t[4]);s.la+=t[0];s.lo+=t[1]}
+  items=[...m.values()].map(s=>({x:px(s.lo/s.n),y:py(s.la/s.n),v:s.sum/s.n,s}));
+ }else items=f.map(t=>({x:px(t[1]),y:py(t[0]),v:t[4],t}));
+ items.sort((p,q)=>q.v-p.v);
+ const big=st.view==='site'?1:.55;
+ gd.innerHTML=items.map((it,i)=>it.v>0?`<circle class="dot" data-i="${i}" cx="${it.x.toFixed(1)}" cy="${it.y.toFixed(1)}" r="${Math.max(1.6,r1(it.v)*big).toFixed(1)}"/>`:`<circle class="zero" data-i="${i}" cx="${it.x.toFixed(1)}" cy="${it.y.toFixed(1)}" r="${st.view==='site'?2.6:1.4}"/>`).join('');
+ gd._items=items;
+ $('#key').innerHTML=[1,10,40].map(v=>`<span><svg width="${2*r1(v)*big+4}" height="${2*r1(v)*big+4}" viewBox="0 0 ${2*r1(v)*big+4} ${2*r1(v)*big+4}" style="width:${(2*r1(v)*big+4)*svg.clientWidth/W}px;height:auto"><circle class="dot" cx="50%" cy="50%" r="${r1(v)*big}"/></svg>${v} per tow</span>`).join('')+`<span>○ none caught</span>`;
+ const tot=f.reduce((s,t)=>s+t[4],0),pos=f.filter(t=>t[4]>0).length;
+ const sites=new Set(f.map(t=>t[5])),sp=new Set(f.filter(t=>t[4]>0).map(t=>t[5]));
+ $('#figs').innerHTML=[[f.length?(tot/f.length).toFixed(1):'–','dogfish per tow on average'],[f.length?Math.round(100*pos/f.length)+'%':'–',`of ${f.length.toLocaleString()} tows caught at least one`],[sp.size+' of '+sites.size,'sites caught dogfish at least once'],[Math.round(tot).toLocaleString(),'dogfish counted']].map(([v,l])=>`<div class="fig"><b>${v}</b><small>${l}</small></div>`).join('');
+ const grp=(key,labels)=>{const g=labels.map(()=>[0,0]);for(const t of f){const k=key(t);if(k>=0){g[k][0]+=t[4];g[k][1]++}}const v=g.map(([s,n])=>n?s/n:0),mx=Math.max(...v,1e-9);return labels.map((l,i)=>`<div class="row"><span>${l}</span><i style="width:${(100*v[i]/mx).toFixed(1)}%"></i><em>${v[i].toFixed(1)}</em></div>`).join('')};
+ $('#reg').innerHTML=grp(t=>t[1]<-73.2?0:t[1]<-72.6?1:2,['West','Central','East']);
+ $('#dep').innerHTML=grp(t=>t[6]-1,['0–9 m','9–18 m','18–27 m','Over 27 m']);
+}
+const tip=$('#tip');
+svg.addEventListener('pointermove',e=>{
+ const c=e.target.closest('circle');if(!c||!gd._items){tip.style.display='none';return}
+ const it=gd._items[+c.dataset.i];
+ tip.textContent='';
+ const L=it.s?[`Site ${it.s.id}`,`${it.v.toFixed(1)} dogfish per tow`,`${it.s.pos} of ${it.s.n} tows caught any`,`Most in one tow: ${it.s.max}`]:[`${it.t[2]} ${it.t[3]?'fall':'spring'}, site ${it.t[5]}`,`${it.t[4]} dogfish`];
+ L.forEach((s,i)=>{const d=document.createElement('div');d.textContent=s;if(!i)d.style.fontWeight=600;tip.append(d)});
+ const r=svg.parentNode.getBoundingClientRect();let x=e.clientX-r.left+12,y=e.clientY-r.top+12;
+ tip.style.display='block';if(x+tip.offsetWidth>r.width)x-=tip.offsetWidth+24;if(y+tip.offsetHeight>r.height)y-=tip.offsetHeight+24;
+ tip.style.left=x+'px';tip.style.top=y+'px';
+});
+svg.addEventListener('pointerleave',()=>tip.style.display='none');
+new ResizeObserver(()=>{if(tows.length)draw()}).observe(svg);
+Promise.all([fetch('smd_tows.json').then(r=>r.json()),fetch('lis_land.json').then(r=>r.json())]).then(([t,l])=>{tows=t;land=l;drawLand();draw()});
+setBtns();
+}
+</script>
+</body></html>

@@ -1,0 +1,6 @@
+model,poisson_deviance,rmse_log1p,AUROC,F1
+NB GLM (straight lines),6.29,0.868,0.89,0.787
+NB GAM (smooth curves),6.206,0.862,0.891,0.791
+"XGBoost depth 1 (free curves, no interactions)",5.666,0.855,0.878,0.783
+XGBoost depth 2 (+ pairwise interactions),5.71,0.876,0.879,0.779
+XGBoost depth 4 (model used so far),5.281,0.811,0.893,0.789

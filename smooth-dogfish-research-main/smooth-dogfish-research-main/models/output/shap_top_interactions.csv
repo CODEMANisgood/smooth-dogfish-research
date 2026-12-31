@@ -1,0 +1,407 @@
+pair,mean_abs_interaction
+day of year x year,0.0773
+day of year x scup,0.0694
+bottom temp x year,0.0451
+year x scup,0.0441
+bottom temp x day of year,0.0441
+depth x year,0.0363
+surface temp x scup,0.0358
+depth x scup,0.0349
+surface temp x year,0.0301
+depth x day of year,0.0293
+bottom temp x depth,0.025
+bottom temp x surface temp,0.0245
+bottom temp x scup,0.0201
+latitude x longitude,0.0199
+day of year x northernsr,0.0196
+surface temp x day of year,0.0191
+depth x latitude,0.0171
+latitude x day of year,0.0169
+day of year x winterfl,0.0162
+year x winterfl,0.0162
+longitude x year,0.0156
+latitude x scup,0.0151
+day of year x bsb,0.0149
+latitude x year,0.0147
+depth x stripedsr,0.0145
+surface temp x depth,0.0131
+bottom temp x latitude,0.013
+depth x spottedhake,0.0121
+year x stripedsr,0.012
+day of year x spottedhake,0.0114
+day of year x butterfish,0.0111
+depth x longitude,0.0106
+scup x winterfl,0.0104
+day of year x stripedsr,0.0104
+bottom temp x spottedhake,0.0098
+scup x stripedsr,0.0096
+bottom temp x northernsr,0.0095
+northernsr x winterfl,0.0093
+surface temp x winterfl,0.0092
+longitude x scup,0.0089
+surface temp x northernsr,0.0088
+bottom temp x stripedsr,0.0088
+scup x fourspotfl,0.0088
+bottom temp x winterfl,0.0081
+butterfish x scup,0.0081
+surface temp x latitude,0.0081
+longitude x spottedhake,0.008
+surface temp x bsb,0.0079
+scup x northernsr,0.0075
+year x northernsr,0.0074
+longitude x day of year,0.0073
+bottom temp x longitude,0.0071
+year x bsb,0.0071
+latitude x spottedhake,0.0069
+depth x windowpanefl,0.0068
+bottom temp x butterfish,0.0068
+bottom temp x bsb,0.0068
+day of year x hour of tow,0.0066
+surface temp x littleskate,0.0066
+year x littleskate,0.0065
+bsb x winterfl,0.0064
+depth x winterfl,0.0062
+hour of tow x scup,0.0062
+depth x hour of tow,0.0061
+latitude x stripedsr,0.0061
+surface salinity x year,0.006
+scup x spottedhake,0.0059
+surface temp x longitude,0.0058
+hour of tow x year,0.0058
+latitude x bsb,0.0055
+bsb x spottedhake,0.0055
+depth x northernsr,0.0054
+year x sediment sand,0.0053
+surface temp x spottedhake,0.0053
+longitude x hour of tow,0.0052
+bottom temp x hour of tow,0.0052
+scup x littleskate,0.0052
+year x fourspotfl,0.0051
+hour of tow x spottedhake,0.005
+depth x bsb,0.005
+bsb x northernsr,0.0049
+year x windowpanefl,0.0046
+surface temp x stripedsr,0.0046
+scup x bsb,0.0045
+butterfish x northernsr,0.0044
+scup x windowpanefl,0.0043
+bottom temp x fourspotfl,0.0043
+depth x fourspotfl,0.0043
+bottom salinity x year,0.0041
+stripedsr x winterfl,0.0041
+bottom salinity x scup,0.0041
+day of year x redhake,0.0041
+depth x rcr,0.0041
+day of year x windowpanefl,0.004
+day of year x littleskate,0.004
+surface salinity x day of year,0.004
+bottom temp x windowpanefl,0.0039
+year x spottedhake,0.0039
+stripedsr x spottedhake,0.0039
+day of year x rcr,0.0039
+fourspotfl x spottedhake,0.0039
+longitude x northernsr,0.0038
+longitude x stripedsr,0.0038
+surface temp x rcr,0.0038
+surface temp x hour of tow,0.0038
+bottom temp x silverhake,0.0037
+depth x butterfish,0.0037
+day of year x fourspotfl,0.0037
+latitude x winterfl,0.0037
+hour of tow x littleskate,0.0036
+surface salinity x winterfl,0.0036
+stripedsr x windowpanefl,0.0035
+surface temp x silverhake,0.0035
+bottom temp x redhake,0.0035
+scup x summerfl,0.0035
+bottom temp x littleskate,0.0035
+winterfl x spottedhake,0.0035
+latitude x northernsr,0.0034
+latitude x hour of tow,0.0034
+bottom salinity x day of year,0.0033
+butterfish x bsb,0.0032
+bottom temp x bottom salinity,0.0032
+depth x tow length,0.0031
+surface temp x butterfish,0.0031
+northernsr x fourspotfl,0.0031
+bottom temp x surface salinity,0.0031
+hour of tow x stripedsr,0.0031
+latitude x tow length,0.003
+surface salinity x scup,0.003
+scup x silverhake,0.003
+longitude x butterfish,0.003
+day of year x silverhake,0.0029
+year x butterfish,0.0029
+year x silverhake,0.0028
+stripedsr x northernsr,0.0028
+surface temp x windowpanefl,0.0028
+depth x littleskate,0.0028
+northernsr x windowpanefl,0.0028
+stripedsr x littleskate,0.0027
+surface temp x surface salinity,0.0026
+hour of tow x tow length,0.0026
+surface temp x fourspotfl,0.0026
+summerfl x stripedsr,0.0025
+windowpanefl x spottedhake,0.0025
+winterfl x littleskate,0.0024
+latitude x windowpanefl,0.0024
+bottom temp x season (fall),0.0024
+northernsr x spottedhake,0.0023
+latitude x fourspotfl,0.0023
+longitude x bsb,0.0023
+hour of tow x northernsr,0.0023
+bottom salinity x depth,0.0022
+surface salinity x hour of tow,0.0022
+bsb x windowpanefl,0.0022
+bottom temp x rcr,0.0022
+scup x rcr,0.0022
+surface salinity x depth,0.0021
+bsb x stripedsr,0.0021
+bottom salinity x latitude,0.002
+year x redhake,0.002
+butterfish x windowpanefl,0.002
+surface temp x bottom salinity,0.002
+bottom temp x tow length,0.002
+day of year x sediment sand,0.002
+longitude x windowpanefl,0.0019
+latitude x butterfish,0.0019
+depth x redhake,0.0019
+day of year x summerfl,0.0019
+surface salinity x northernsr,0.0019
+surface temp x summerfl,0.0018
+longitude x winterfl,0.0018
+year x summerfl,0.0018
+depth x summerfl,0.0018
+surface salinity x spottedhake,0.0018
+winterfl x sediment sand,0.0017
+scup x redhake,0.0017
+hour of tow x winterfl,0.0017
+butterfish x stripedsr,0.0017
+surface salinity x latitude,0.0017
+surface salinity x bsb,0.0016
+depth x silverhake,0.0015
+surface salinity x littleskate,0.0015
+bottom salinity x longitude,0.0015
+longitude x littleskate,0.0015
+bottom temp x summerfl,0.0015
+latitude x summerfl,0.0015
+bottom salinity x surface salinity,0.0014
+surface temp x sediment sand,0.0014
+surface salinity x windowpanefl,0.0014
+tow length x scup,0.0014
+year x rcr,0.0014
+stripedsr x rcr,0.0014
+longitude x fourspotfl,0.0014
+northernsr x littleskate,0.0014
+latitude x redhake,0.0014
+hour of tow x butterfish,0.0013
+bottom salinity x littleskate,0.0013
+butterfish x winterfl,0.0013
+tow length x bsb,0.0013
+windowpanefl x littleskate,0.0013
+surface salinity x stripedsr,0.0013
+bottom salinity x winterfl,0.0013
+bottom salinity x northernsr,0.0013
+depth x sediment sand,0.0013
+spottedhake x littleskate,0.0012
+bsb x rcr,0.0012
+latitude x littleskate,0.0012
+hour of tow x bsb,0.0012
+latitude x silverhake,0.0012
+hour of tow x windowpanefl,0.0012
+butterfish x spottedhake,0.0011
+surface salinity x longitude,0.0011
+northernsr x sediment sand,0.0011
+spottedhake x redhake,0.0011
+northernsr x silverhake,0.0011
+day of year x tow length,0.0011
+fourspotfl x rcr,0.0011
+windowpanefl x winterfl,0.0011
+surface temp x tow length,0.0011
+windowpanefl x fourspotfl,0.0011
+winterfl x redhake,0.0011
+surface temp x redhake,0.0011
+bottom salinity x windowpanefl,0.0011
+year x season (fall),0.001
+surface salinity x tow length,0.001
+spottedhake x sediment mud,0.001
+bottom salinity x hour of tow,0.001
+butterfish x fourspotfl,0.001
+tow length x spottedhake,0.001
+spottedhake x rcr,0.001
+bottom salinity x stripedsr,0.001
+depth x season (fall),0.001
+stripedsr x silverhake,0.001
+surface temp x season (fall),0.001
+summerfl x spottedhake,0.001
+winterfl x rcr,0.001
+northernsr x rcr,0.001
+tow length x northernsr,0.0009
+spottedhake x silverhake,0.0009
+bsb x littleskate,0.0009
+hour of tow x fourspotfl,0.0009
+stripedsr x fourspotfl,0.0009
+scup x season (fall),0.0009
+northernsr x redhake,0.0009
+surface salinity x fourspotfl,0.0008
+windowpanefl x rcr,0.0008
+year x tow length,0.0008
+winterfl x season (fall),0.0008
+spottedhake x sediment sand,0.0008
+fourspotfl x winterfl,0.0008
+winterfl x silverhake,0.0008
+longitude x summerfl,0.0008
+tow length x stripedsr,0.0008
+hour of tow x redhake,0.0008
+surface salinity x butterfish,0.0008
+bottom salinity x spottedhake,0.0007
+fourspotfl x littleskate,0.0007
+bottom salinity x butterfish,0.0007
+surface salinity x silverhake,0.0007
+longitude x silverhake,0.0007
+butterfish x littleskate,0.0007
+windowpanefl x redhake,0.0007
+bottom salinity x bsb,0.0007
+longitude x rcr,0.0006
+scup x sediment sand,0.0006
+bottom salinity x fourspotfl,0.0006
+depth x sediment mud,0.0006
+summerfl x northernsr,0.0006
+summerfl x winterfl,0.0006
+summerfl x windowpanefl,0.0006
+bottom temp x sediment sand,0.0006
+surface salinity x summerfl,0.0006
+littleskate x rcr,0.0006
+fourspotfl x silverhake,0.0006
+windowpanefl x silverhake,0.0006
+stripedsr x redhake,0.0006
+tow length x fourspotfl,0.0005
+longitude x tow length,0.0005
+tow length x winterfl,0.0005
+butterfish x rcr,0.0005
+bsb x fourspotfl,0.0005
+redhake x littleskate,0.0005
+butterfish x summerfl,0.0005
+latitude x rcr,0.0005
+silverhake x littleskate,0.0005
+latitude x sediment mud,0.0005
+hour of tow x summerfl,0.0005
+latitude x season (fall),0.0005
+butterfish x redhake,0.0005
+fourspotfl x redhake,0.0005
+surface salinity x redhake,0.0004
+tow length x butterfish,0.0004
+bsb x silverhake,0.0004
+longitude x redhake,0.0004
+day of year x sediment transitional,0.0004
+depth x sediment transitional,0.0004
+bottom salinity x rcr,0.0004
+bottom salinity x summerfl,0.0004
+bsb x redhake,0.0004
+summerfl x bsb,0.0004
+scup x sediment transitional,0.0004
+bottom salinity x tow length,0.0004
+hour of tow x rcr,0.0004
+stripedsr x sediment sand,0.0004
+bottom salinity x silverhake,0.0004
+summerfl x littleskate,0.0004
+tow length x littleskate,0.0003
+stripedsr x season (fall),0.0003
+surface salinity x rcr,0.0003
+longitude x sediment mud,0.0003
+rcr x season (fall),0.0003
+day of year x sediment mud,0.0003
+longitude x season (fall),0.0003
+butterfish x silverhake,0.0003
+bottom salinity x redhake,0.0003
+bottom temp x sediment mud,0.0003
+tow length x windowpanefl,0.0003
+bottom salinity x sediment sand,0.0003
+scup x sediment mud,0.0003
+summerfl x fourspotfl,0.0003
+tow length x redhake,0.0003
+hour of tow x silverhake,0.0002
+redhake x rcr,0.0002
+longitude x sediment sand,0.0002
+summerfl x season (fall),0.0002
+silverhake x redhake,0.0002
+summerfl x redhake,0.0002
+year x sediment mud,0.0002
+hour of tow x sediment transitional,0.0002
+latitude x sediment sand,0.0002
+bottom temp x sediment transitional,0.0002
+bottom salinity x season (fall),0.0002
+northernsr x season (fall),0.0002
+silverhake x rcr,0.0002
+windowpanefl x sediment sand,0.0002
+butterfish x sediment sand,0.0002
+bsb x season (fall),0.0002
+northernsr x sediment mud,0.0002
+tow length x silverhake,0.0001
+longitude x sediment transitional,0.0001
+summerfl x silverhake,0.0001
+stripedsr x sediment mud,0.0001
+surface salinity x sediment sand,0.0001
+fourspotfl x sediment transitional,0.0001
+surface temp x sediment mud,0.0001
+surface salinity x season (fall),0.0001
+bottom salinity x sediment transitional,0.0001
+northernsr x sediment transitional,0.0001
+winterfl x sediment mud,0.0001
+year x sediment transitional,0.0001
+hour of tow x season (fall),0.0001
+littleskate x season (fall),0.0001
+tow length x rcr,0.0001
+surface temp x sediment transitional,0.0001
+spottedhake x season (fall),0.0001
+hour of tow x sediment sand,0.0001
+tow length x summerfl,0.0001
+tow length x sediment mud,0.0001
+surface salinity x sediment transitional,0.0001
+fourspotfl x season (fall),0.0001
+littleskate x sediment sand,0.0001
+redhake x sediment sand,0.0001
+stripedsr x sediment transitional,0.0001
+windowpanefl x season (fall),0.0001
+summerfl x rcr,0.0001
+butterfish x season (fall),0.0001
+silverhake x sediment transitional,0.0001
+summerfl x sediment mud,0.0001
+latitude x sediment transitional,0.0001
+bsb x sediment sand,0.0001
+butterfish x sediment transitional,0.0001
+redhake x sediment transitional,0.0001
+spottedhake x sediment transitional,0.0001
+hour of tow x sediment mud,0.0001
+windowpanefl x sediment mud,0.0001
+silverhake x sediment sand,0.0001
+summerfl x sediment transitional,0.0001
+redhake x season (fall),0.0
+bottom salinity x sediment mud,0.0
+summerfl x sediment sand,0.0
+windowpanefl x sediment transitional,0.0
+bsb x sediment transitional,0.0
+winterfl x sediment transitional,0.0
+tow length x sediment sand,0.0
+rcr x sediment sand,0.0
+fourspotfl x sediment sand,0.0
+butterfish x sediment mud,0.0
+tow length x sediment transitional,0.0
+rcr x sediment mud,0.0
+tow length x season (fall),0.0
+bsb x sediment mud,0.0
+fourspotfl x sediment mud,0.0
+day of year x season (fall),0.0
+surface salinity x sediment mud,0.0
+silverhake x season (fall),0.0
+silverhake x sediment mud,0.0
+redhake x sediment mud,0.0
+littleskate x sediment mud,0.0
+littleskate x sediment transitional,0.0
+rcr x sediment transitional,0.0
+season (fall) x sediment mud,0.0
+season (fall) x sediment sand,0.0
+season (fall) x sediment transitional,0.0
+sediment mud x sediment sand,0.0
+sediment mud x sediment transitional,0.0
+sediment sand x sediment transitional,0.0

@@ -1,0 +1,67 @@
+test,tows,model,setup,poisson_deviance,rmse_log1p,spearman_tow,annual_index_r,AUROC,AUPRC,precision,recall,F1
+leave-years-out CV,all tows,NB GLM,combined,6.29,0.868,0.714,0.878,0.89,0.866,0.683,0.928,0.787
+leave-years-out CV,spring,NB GLM,combined,4.178,0.707,0.722,0.876,0.924,0.858,0.719,0.855,0.781
+leave-years-out CV,fall,NB GLM,combined,9.412,1.063,0.608,0.844,0.813,0.878,0.66,0.987,0.791
+leave-years-out CV,all tows,NB GLM,season-varying effects,6.264,0.849,0.725,0.883,0.895,0.868,0.703,0.923,0.798
+leave-years-out CV,spring,NB GLM,season-varying effects,3.976,0.681,0.724,0.822,0.925,0.855,0.729,0.864,0.791
+leave-years-out CV,fall,NB GLM,season-varying effects,9.647,1.049,0.63,0.858,0.821,0.882,0.685,0.972,0.803
+leave-years-out CV,all tows,NB GLM,separate,6.272,0.849,0.725,0.883,0.895,0.868,0.702,0.924,0.798
+leave-years-out CV,spring,NB GLM,separate,3.966,0.679,0.724,0.823,0.925,0.855,0.727,0.865,0.79
+leave-years-out CV,fall,NB GLM,separate,9.68,1.05,0.63,0.858,0.821,0.882,0.685,0.972,0.804
+leave-years-out CV,all tows,NB GAM,combined,6.206,0.862,0.716,0.888,0.891,0.867,0.686,0.934,0.791
+leave-years-out CV,spring,NB GAM,combined,4.037,0.695,0.723,0.883,0.925,0.858,0.725,0.867,0.79
+leave-years-out CV,fall,NB GAM,combined,9.412,1.062,0.608,0.839,0.813,0.88,0.661,0.989,0.792
+leave-years-out CV,all tows,NB GAM,separate,6.265,0.834,0.73,0.883,0.898,0.873,0.709,0.924,0.802
+leave-years-out CV,spring,NB GAM,separate,3.912,0.662,0.729,0.844,0.928,0.861,0.734,0.872,0.798
+leave-years-out CV,fall,NB GAM,separate,9.743,1.037,0.637,0.842,0.823,0.887,0.691,0.966,0.806
+leave-years-out CV,all tows,Random forest,combined,5.128,0.823,0.74,0.904,0.9,0.877,0.669,0.963,0.789
+leave-years-out CV,spring,Random forest,combined,3.356,0.659,0.729,0.889,0.926,0.86,0.686,0.92,0.786
+leave-years-out CV,fall,Random forest,combined,7.748,1.018,0.669,0.863,0.834,0.895,0.657,0.998,0.792
+leave-years-out CV,all tows,Random forest,separate,5.063,0.818,0.741,0.896,0.901,0.875,0.679,0.959,0.795
+leave-years-out CV,spring,Random forest,separate,3.264,0.661,0.73,0.871,0.926,0.854,0.69,0.918,0.788
+leave-years-out CV,fall,Random forest,separate,7.724,1.006,0.668,0.852,0.834,0.893,0.67,0.992,0.8
+leave-years-out CV,all tows,LightGBM,combined,5.16,0.773,0.739,0.912,0.898,0.879,0.678,0.947,0.79
+leave-years-out CV,spring,LightGBM,combined,3.45,0.607,0.732,0.906,0.928,0.866,0.726,0.885,0.798
+leave-years-out CV,fall,LightGBM,combined,7.687,0.967,0.674,0.874,0.834,0.897,0.647,0.997,0.785
+leave-years-out CV,all tows,LightGBM,separate,5.061,0.745,0.747,0.91,0.903,0.882,0.7,0.936,0.801
+leave-years-out CV,spring,LightGBM,separate,3.278,0.592,0.736,0.883,0.93,0.866,0.737,0.87,0.798
+leave-years-out CV,fall,LightGBM,separate,7.696,0.926,0.68,0.879,0.839,0.899,0.676,0.991,0.804
+leave-years-out CV,all tows,XGBoost,combined,5.281,0.811,0.728,0.904,0.893,0.871,0.672,0.956,0.789
+leave-years-out CV,spring,XGBoost,combined,3.404,0.625,0.731,0.899,0.928,0.863,0.717,0.903,0.8
+leave-years-out CV,fall,XGBoost,combined,8.056,1.026,0.655,0.865,0.824,0.889,0.642,0.999,0.782
+leave-years-out CV,all tows,XGBoost,separate,5.131,0.772,0.742,0.902,0.901,0.878,0.687,0.947,0.796
+leave-years-out CV,spring,XGBoost,separate,3.356,0.619,0.732,0.875,0.928,0.858,0.718,0.894,0.797
+leave-years-out CV,fall,XGBoost,separate,7.755,0.954,0.673,0.864,0.836,0.897,0.665,0.991,0.796
+forward 2017-2022,all tows,NB GLM,combined,12.996,1.016,0.676,0.744,0.904,0.946,0.828,0.979,0.897
+forward 2017-2022,spring,NB GLM,combined,10.069,0.949,0.781,0.889,0.92,0.917,0.737,0.949,0.83
+forward 2017-2022,fall,NB GLM,combined,16.2,1.085,0.309,0.719,0.742,0.96,0.892,0.997,0.942
+forward 2017-2022,all tows,NB GLM,season-varying effects,13.602,0.993,0.695,0.948,0.904,0.943,0.855,0.954,0.902
+forward 2017-2022,spring,NB GLM,season-varying effects,9.414,0.778,0.792,0.876,0.926,0.928,0.793,0.889,0.838
+forward 2017-2022,fall,NB GLM,season-varying effects,18.187,1.185,0.272,0.779,0.688,0.947,0.894,0.994,0.941
+forward 2017-2022,all tows,NB GLM,separate,13.662,0.996,0.694,0.948,0.903,0.943,0.856,0.956,0.903
+forward 2017-2022,spring,NB GLM,separate,9.391,0.778,0.792,0.879,0.926,0.928,0.794,0.894,0.841
+forward 2017-2022,fall,NB GLM,separate,18.339,1.189,0.271,0.778,0.687,0.947,0.894,0.994,0.941
+forward 2017-2022,all tows,NB GAM,combined,12.421,0.997,0.691,0.821,0.909,0.95,0.828,0.984,0.9
+forward 2017-2022,spring,NB GAM,combined,9.6,0.933,0.785,0.918,0.922,0.918,0.738,0.963,0.835
+forward 2017-2022,fall,NB GAM,combined,15.51,1.063,0.361,0.645,0.78,0.968,0.894,0.997,0.943
+forward 2017-2022,all tows,NB GAM,separate,13.591,0.969,0.709,0.958,0.913,0.953,0.852,0.966,0.905
+forward 2017-2022,spring,NB GAM,separate,9.564,0.784,0.798,0.921,0.931,0.93,0.784,0.926,0.849
+forward 2017-2022,fall,NB GAM,separate,18.0,1.137,0.328,0.609,0.749,0.963,0.896,0.991,0.941
+forward 2017-2022,all tows,Random forest,combined,9.731,0.905,0.743,0.946,0.917,0.953,0.827,0.984,0.899
+forward 2017-2022,spring,Random forest,combined,7.344,0.795,0.794,0.879,0.918,0.915,0.737,0.958,0.833
+forward 2017-2022,fall,Random forest,combined,12.344,1.012,0.398,0.507,0.817,0.967,0.892,1.0,0.943
+forward 2017-2022,all tows,Random forest,separate,9.816,0.905,0.74,0.937,0.913,0.95,0.833,0.979,0.9
+forward 2017-2022,spring,Random forest,separate,7.248,0.748,0.803,0.868,0.921,0.92,0.747,0.944,0.834
+forward 2017-2022,fall,Random forest,separate,12.628,1.049,0.374,0.125,0.781,0.961,0.892,1.0,0.943
+forward 2017-2022,all tows,LightGBM,combined,10.581,0.861,0.75,0.937,0.918,0.957,0.856,0.956,0.903
+forward 2017-2022,spring,LightGBM,combined,7.704,0.721,0.798,0.886,0.919,0.922,0.796,0.884,0.838
+forward 2017-2022,fall,LightGBM,combined,13.732,0.992,0.426,0.32,0.803,0.969,0.892,1.0,0.943
+forward 2017-2022,all tows,LightGBM,separate,10.824,0.852,0.755,0.943,0.92,0.956,0.861,0.963,0.909
+forward 2017-2022,spring,LightGBM,separate,7.766,0.677,0.814,0.886,0.93,0.928,0.809,0.903,0.853
+forward 2017-2022,fall,LightGBM,separate,14.173,1.009,0.415,0.316,0.792,0.967,0.892,1.0,0.943
+forward 2017-2022,all tows,XGBoost,combined,10.331,0.881,0.737,0.939,0.916,0.953,0.838,0.973,0.901
+forward 2017-2022,spring,XGBoost,combined,7.537,0.747,0.803,0.878,0.924,0.924,0.758,0.931,0.836
+forward 2017-2022,fall,XGBoost,combined,13.389,1.008,0.398,0.658,0.781,0.961,0.892,1.0,0.943
+forward 2017-2022,all tows,XGBoost,separate,10.769,0.863,0.748,0.934,0.918,0.952,0.862,0.965,0.91
+forward 2017-2022,spring,XGBoost,separate,8.28,0.701,0.81,0.847,0.929,0.924,0.813,0.907,0.858
+forward 2017-2022,fall,XGBoost,separate,13.493,1.01,0.402,0.398,0.786,0.964,0.892,1.0,0.943

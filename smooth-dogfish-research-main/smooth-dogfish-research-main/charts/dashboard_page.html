@@ -1,0 +1,292 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.lis{display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
+.lis h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.lis .lede{color:var(--color-fg-muted);margin:0;max-width:62ch}
+.lis .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--cds-gap-lg)}
+.lis .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);position:relative;min-width:0}
+.lis .card h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs)}
+.lis .card p.note{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:0 0 var(--cds-gap-sm)}
+.lis .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--cds-gap-md)}
+.lis .big{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums}
+.lis .lbl{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.lis .chart{min-height:280px;position:relative}
+.lis .small{min-height:150px;position:relative}
+.lis .sm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--cds-gap-md)}
+.lis svg text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.lis svg .tick line{stroke:var(--cds-chart-grid)}
+.lis svg .domain{stroke:var(--cds-chart-axis)}
+.lis .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 8px;font-size:var(--cds-font-size-caption);white-space:nowrap;z-index:5}
+.lis .legend{display:flex;gap:var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:var(--cds-gap-xs);flex-wrap:wrap}
+.lis .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.lis .row{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--cds-gap-sm);flex-wrap:wrap}
+.lis .err{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.lis h2.sec{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:var(--cds-gap-lg) 0 var(--cds-gap-xs)}
+.lis .hm{display:grid;gap:var(--cds-gap-md);grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+</style>
+<div class="lis">
+  <header>
+    <h1>Long Island Sound trawl survey trends</h1>
+    <p class="lede">Smooth dogfish catch per tow went from <b data-draw="early" data-source="smd_periods" data-field="smd_per_tow" data-where="period=1984-1993">—</b> in 1984–1993 to <b data-draw="late" data-source="smd_periods" data-field="smd_per_tow" data-where="period=2015-2024">—</b> in 2015–2024. Catch per tow is the average number caught in a standard 30-minute spring (Apr–Jun) or fall (Sep–Oct) tow, counting tows with none as zero.</p>
+  </header>
+
+  <div class="tiles" id="tiles">
+    <div class="card" id="tile-early" data-embeddable><div class="lbl">Smooth dogfish per tow, 1984–1993</div><div class="big dash-skeleton" data-draw="early" data-source="smd_periods" data-field="smd_per_tow" data-where="period=1984-1993">—</div></div>
+    <div class="card" id="tile-late" data-embeddable><div class="lbl">Smooth dogfish per tow, 2015–2024</div><div class="big dash-skeleton" data-draw="late" data-source="smd_periods" data-field="smd_per_tow" data-where="period=2015-2024">—</div></div>
+  </div>
+
+  <div class="card" id="trend" data-embeddable data-source="index_by_year">
+    <div class="row">
+      <div><h2>Catch per tow by year, spring vs fall</h2>
+      <p class="note">No survey in 2020; 2010 had a spring survey only. Gaps are left open.</p></div>
+      <select class="dash-select" id="species-select" aria-label="Species">
+        <option value="Smooth dogfish" selected>Smooth dogfish</option>
+        <option value="Black sea bass">Black sea bass</option>
+      </select>
+    </div>
+    <div class="legend"><span><i class="sw" style="background:var(--lis-c0)"></i>Spring</span><span><i class="sw" style="background:var(--lis-c1)"></i>Fall</span></div>
+    <div class="chart" data-draw="trend"></div>
+  </div>
+
+  <div class="grid">
+    <div class="card" id="temp" data-embeddable data-source="smd_by_bottom_temp">
+      <h2>Smooth dogfish catch by bottom temperature</h2>
+      <p class="note">Mean catch per tow in 1 °C bins of bottom water temperature, all years. Bins with fewer than 20 tows are left out; about a fifth of tows have no temperature recorded (mostly before 1991 and 1997–99).</p>
+      <div class="legend"><span><i class="sw" style="background:var(--lis-c0)"></i>Spring</span><span><i class="sw" style="background:var(--lis-c1)"></i>Fall</span></div>
+      <div class="chart" data-draw="temp"></div>
+    </div>
+    <div class="card" id="strata" data-embeddable data-source="smd_by_stratum">
+      <h2>Smooth dogfish catch by depth and bottom type</h2>
+      <p class="note">Mean catch per tow in each of the survey's 12 strata, all years 1984–2024. Darker cells caught more.</p>
+      <div class="hm">
+        <div><div class="lbl">Spring</div><div class="small" data-draw="hm-spring"></div></div>
+        <div><div class="lbl">Fall</div><div class="small" data-draw="hm-fall"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="species" data-embeddable data-source="species_by_year">
+    <h2>The other 13 species in the catch file, 1984–2022</h2>
+    <p class="note">Mean catch per tow per year, spring and fall combined. Each panel has its own scale, so compare shapes, not heights. Smooth dogfish is not in this file.</p>
+    <div class="sm-grid" data-draw="species"></div>
+  </div>
+
+  <section id="caution" class="lis-sec">
+    <h2 class="sec">Predictor species to treat carefully</h2>
+    <p class="lede">Seven of the 13 species have data problems that could mislead a dogfish model. Each chart below shows the problem.</p>
+  </section>
+
+  <div class="card" id="butterfish" data-embeddable data-source="caution_by_year butterfish_concentration">
+    <h2>Butterfish: a few huge tows drive the average</h2>
+    <p class="note">The largest 5% of tows hold <b data-draw="bf-share" data-source="butterfish_concentration" data-field="top5pct_share_of_catch" data-row="0">—</b> of all butterfish caught, and one tow caught <b data-draw="bf-max" data-source="butterfish_concentration" data-field="max_in_one_tow" data-row="0">—</b>. The yearly mean per tow sits far above the median (the typical tow), so the mean mostly tracks whether the net hit a school.</p>
+    <div class="legend"><span><i class="sw" style="background:var(--lis-c0)"></i>Mean per tow</span><span><i class="sw" style="background:var(--lis-c1)"></i>Median per tow</span></div>
+    <div class="chart" data-draw="bf"></div>
+  </div>
+
+  <div class="card" id="presence" data-embeddable data-source="caution_by_year">
+    <h2>Share of tows that caught any, by year</h2>
+    <p class="note">All panels run 0–100%. Winter flounder and little skate were in nearly every tow in the 1980s and are now mostly zeros. Fourspot flounder is thinning out the same way. Spotted hake rose for decades, then dropped sharply in 2022, the last year in the file. Silver and red hake swing from year to year.</p>
+    <div class="sm-grid" data-draw="presence"></div>
+  </div>
+
+  <div class="card" id="seasonal" data-embeddable data-source="caution_by_season">
+    <h2>Strongly seasonal species: spring vs fall catch per tow</h2>
+    <p class="note">These three are caught mostly in spring, so a fall value near zero says little about the stock. Each panel has its own scale.</p>
+    <div class="legend"><span><i class="sw" style="background:var(--lis-c0)"></i>Spring</span><span><i class="sw" style="background:var(--lis-c1)"></i>Fall</span></div>
+    <div class="sm-grid" data-draw="seasonal"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const C = dash.colors;
+  document.querySelectorAll('.lis').forEach(el => el.style.cssText = `--lis-c0:${C[0]};--lis-c1:${C[1]}`);
+  const fmt = d3.format(',.2f');
+  window.lisFmt = fmt;
+
+  function tile(name, period){
+    dash.draw(name, el => {
+      const r = dash.data('smd_periods');
+      if (r.status === 'loading') { el.textContent = '—'; return; }
+      el.classList.remove('dash-skeleton');
+      if (r.status !== 'ok') { el.textContent = '—'; return; }
+      const row = r.data.find(d => d.period === period);
+      el.textContent = row ? d3.format('.1f')(+row.smd_per_tow) : '—';
+    });
+  }
+  tile('early','1984-1993'); tile('late','2015-2024');
+
+  // generic multi-series line chart with gaps
+  window.lisLines = function(el, series, opts){
+    el.replaceChildren();
+    const W = el.clientWidth || 600, H = opts.height || 280, mb = opts.xTitle ? 46 : 28, vf = opts.valFmt || fmt;
+    const all = series.flatMap(s => s.points);
+    if (!all.length) { el.textContent = '—'; return; }
+    const x = d3.scaleLinear().domain(opts.xDomain || d3.extent(all, d => d.x)).range([0,1]);
+    const y = opts.yMax ? d3.scaleLinear().domain([0, opts.yMax]) : d3.scaleLinear().domain([0, (d3.max(all, d => d.y) || 1) * 1.08]).nice();
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role','img').attr('aria-label', opts.label);
+    const yAx = svg.append('g');
+    y.range([H-mb, 8]);
+    yAx.call(d3.axisLeft(y).ticks(5).tickSize(0).tickFormat(opts.yFmt || d3.format('~s'))); 
+    const ml = Math.ceil(d3.max(yAx.selectAll('text').nodes(), n => n.getComputedTextLength()) || 20) + 10;
+    yAx.remove();
+    const mr = 12;
+    x.range([ml, W - mr]);
+    svg.append('g').attr('transform',`translate(${ml},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W-ml-mr)).tickFormat(opts.yFmt || d3.format('~s'))).call(g=>g.select('.domain').remove());
+    const nx = Math.max(2, Math.floor((W-ml-mr)/70));
+    svg.append('g').attr('transform',`translate(0,${H-mb})`).call(d3.axisBottom(x).ticks(nx).tickFormat(opts.xFmt || d3.format('d')).tickSizeOuter(0));
+    if (opts.xTitle) svg.append('text').attr('x', W-mr).attr('y', H-4).attr('text-anchor','end').text(opts.xTitle);
+    const line = d3.line().defined(d => d.y != null).x(d => x(d.x)).y(d => y(d.y));
+    series.forEach(s => {
+      svg.append('path').attr('fill','none').attr('stroke-width',2).style('stroke', s.color).attr('d', line(s.points));
+      svg.append('g').selectAll('circle').data(s.points.filter(p=>p.y!=null && p.lonely)).join('circle').attr('cx',d=>x(d.x)).attr('cy',d=>y(d.y)).attr('r',3).style('fill',s.color);
+    });
+    const tip = d3.select(el).append('div').attr('class','tip').style('display','none');
+    const xs = Array.from(new Set(all.map(d=>d.x))).sort((a,b)=>a-b);
+    const cross = svg.append('line').attr('y1',8).attr('y2',H-mb).style('stroke','var(--cds-chart-reference)').style('display','none');
+    const dots = svg.append('g');
+    svg.append('rect').attr('x',ml).attr('y',0).attr('width',W-ml-mr).attr('height',H-mb).attr('fill','transparent')
+      .on('pointermove', ev => {
+        const [px] = d3.pointer(ev);
+        const xv = xs[d3.minIndex(xs, v => Math.abs(x(v)-px))];
+        cross.style('display',null).attr('x1',x(xv)).attr('x2',x(xv));
+        const hits = series.map(s => ({s, p: s.points.find(p=>p.x===xv)})).filter(h=>h.p && h.p.y!=null);
+        dots.selectAll('circle').data(hits).join('circle').attr('r',4).attr('cx',x(xv)).attr('cy',h=>y(h.p.y)).style('fill',h=>h.s.color).style('stroke','var(--color-panel)').attr('stroke-width',2);
+        tip.style('display',null).replaceChildren();
+        tip.append('div').style('font-weight','600').text(opts.xFmtTip ? opts.xFmtTip(xv) : xv);
+        if (!hits.length) tip.append('div').text('No survey');
+        hits.forEach(h => tip.append('div').text(`${h.s.name}: ${vf(h.p.y)}${h.p.n ? ` (${h.p.n} tows)` : ''}`));
+        const tw = tip.node().offsetWidth;
+        tip.style('left', Math.min(Math.max(0, x(xv)+10), W - tw) + 'px').style('top','8px');
+      })
+      .on('pointerleave', () => { tip.style('display','none'); cross.style('display','none'); dots.selectAll('*').remove(); });
+  };
+
+  function fillYears(rows, x0, x1, key, field){
+    const m = new Map(rows.map(r => [r[key], r]));
+    const f = field || 'mean_per_tow';
+    const pts = d3.range(x0, x1+1).map(v => { const r = m.get(v); return {x:v, y: r ? +r[f] : null, n: r ? +r.tows : null}; });
+    pts.forEach((p,i) => p.lonely = p.y!=null && (pts[i-1]?.y==null) && (pts[i+1]?.y==null));
+    return pts;
+  }
+  window.lisFill = fillYears;
+
+  const sel = document.getElementById('species-select');
+  if (sel) sel.addEventListener('change', () => dash.draw('trend'));
+
+  dash.draw('trend', el => {
+    const r = dash.data('index_by_year');
+    if (r.status !== 'ok') { el.replaceChildren(); el.textContent = r.status === 'error' ? 'This chart could not load its data.' : '—'; return; }
+    const sp = (document.getElementById('species-select') || {}).value || 'Smooth dogfish';
+    const rows = r.data.filter(d => d.species === sp).map(d => ({...d, year:+d.year}));
+    const series = ['Spring','Fall'].map((s,i) => ({name:s, color:C[i], points: fillYears(rows.filter(d=>d.season===s),1984,2024,'year')}));
+    lisLines(el, series, {label:`${sp} mean catch per tow by year, spring and fall, 1984 to 2024`, xDomain:[1984,2024]});
+  });
+
+  dash.draw('temp', el => {
+    const r = dash.data('smd_by_bottom_temp');
+    if (r.status !== 'ok') { el.replaceChildren(); el.textContent = r.status === 'error' ? 'This chart could not load its data.' : '—'; return; }
+    const rows = r.data.map(d => ({...d, temp_c:+d.temp_c}));
+    const series = ['Spring','Fall'].map((s,i) => {
+      const sr = rows.filter(d=>d.season===s);
+      return {name:s, color:C[i], points: fillYears(sr, d3.min(sr,d=>d.temp_c), d3.max(sr,d=>d.temp_c), 'temp_c')};
+    });
+    lisLines(el, series, {label:'Smooth dogfish mean catch per tow by bottom temperature, spring and fall', xFmt: d=>d+'°', xFmtTip: v=>`${v}–${v+1} °C`, xTitle:'Bottom temperature (°C)'});
+  });
+
+  function heat(name, season){
+    dash.draw(name, el => {
+      const r = dash.data('smd_by_stratum');
+      el.replaceChildren();
+      if (r.status !== 'ok') { el.textContent = r.status === 'error' ? 'This chart could not load its data.' : '—'; return; }
+      const depths = ['0-9 m','9.1-18.2 m','18.3-27.3 m','27.4+ m'], seds = ['Mud','Transitional','Sand'];
+      const rows = r.data.filter(d => d.season === season);
+      const vmax = d3.max(r.data, d => +d.mean_per_tow);
+      const W = el.clientWidth || 260, ml = 78, top = 18, cw = (W-ml)/3, ch = 30, H = top + ch*4;
+      const svg = d3.select(el).append('svg').attr('width',W).attr('height',H).attr('role','img').attr('aria-label',`${season} smooth dogfish catch per tow by depth and bottom type`);
+      seds.forEach((s,j) => svg.append('text').attr('x', ml + cw*j + cw/2).attr('y',12).attr('text-anchor','middle').text(s));
+      depths.forEach((d,i) => svg.append('text').attr('x', ml-6).attr('y', top + ch*i + ch/2 + 4).attr('text-anchor','end').text(d));
+      const tip = d3.select(el).append('div').attr('class','tip').style('display','none');
+      rows.forEach(rw => {
+        const i = depths.indexOf(rw.depth_label), j = seds.indexOf(rw.sed_label); if (i<0||j<0) return;
+        const v = +rw.mean_per_tow;
+        const g = svg.append('g');
+        g.append('rect').attr('x', ml + cw*j + 1).attr('y', top + ch*i + 1).attr('width', cw-2).attr('height', ch-2).attr('rx',3)
+          .style('fill', C[0]).style('fill-opacity', 0.12 + 0.88*(v/vmax));
+        g.append('text').attr('x', ml + cw*j + cw/2).attr('y', top + ch*i + ch/2 + 4).attr('text-anchor','middle')
+          .style('fill', v/vmax > 0.5 ? 'var(--color-bg)' : 'var(--color-fg)').text(d3.format('.1f')(v));
+        g.on('pointermove', ev => { const [px,py] = d3.pointer(ev, el); tip.style('display',null).text(`${rw.depth_label}, ${rw.sed_label}: ${fmt(v)} per tow (${rw.tows} tows)`); const tw = tip.node().offsetWidth; tip.style('left', Math.min(px+10, W-tw)+'px').style('top', (py+12)+'px'); })
+         .on('pointerleave', () => tip.style('display','none'));
+      });
+    });
+  }
+  heat('hm-spring','Spring'); heat('hm-fall','Fall');
+
+  dash.draw('species', el => {
+    const r = dash.data('species_by_year');
+    el.replaceChildren();
+    if (r.status !== 'ok') { el.textContent = r.status === 'error' ? 'These charts could not load their data.' : '—'; return; }
+    const rows = r.data.map(d => ({...d, year:+d.year}));
+    const names = Array.from(new Set(rows.map(d=>d.species)));
+    names.forEach(n => {
+      const box = document.createElement('div');
+      const t = document.createElement('div'); t.className = 'lbl'; t.textContent = n; box.appendChild(t);
+      const c = document.createElement('div'); c.className = 'small'; box.appendChild(c);
+      el.appendChild(box);
+      requestAnimationFrame(() => lisLines(c, [{name:n, color:C[0], points: fillYears(rows.filter(d=>d.species===n),1984,2022,'year')}], {height:150, label:`${n} mean catch per tow by year`, xDomain:[1984,2022]}));
+    });
+  });
+
+  function bfWord(name, field, f){
+    dash.draw(name, el => {
+      const r = dash.data('butterfish_concentration');
+      el.textContent = (r.status === 'ok' && r.data[0]) ? f(+r.data[0][field]) : '—';
+    });
+  }
+  bfWord('bf-share','top5pct_share_of_catch', v => d3.format('.1f')(v) + '%');
+  bfWord('bf-max','max_in_one_tow', d3.format(','));
+
+  const fail = (el, r) => { el.replaceChildren(); el.textContent = r.status === 'error' ? 'This chart could not load its data.' : '—'; };
+
+  dash.draw('bf', el => {
+    const r = dash.data('caution_by_year');
+    if (r.status !== 'ok') return fail(el, r);
+    const rows = r.data.filter(d => d.species === 'Butterfish').map(d => ({...d, year:+d.year}));
+    lisLines(el, [
+      {name:'Mean', color:C[0], points: fillYears(rows,1984,2022,'year','mean_per_tow')},
+      {name:'Median', color:C[1], points: fillYears(rows,1984,2022,'year','median_per_tow')}
+    ], {label:'Butterfish mean and median catch per tow by year, 1984 to 2022', xDomain:[1984,2022]});
+  });
+
+  function panels(el, names, make){
+    el.replaceChildren();
+    names.forEach(n => {
+      const box = document.createElement('div');
+      const t = document.createElement('div'); t.className = 'lbl'; t.textContent = n; box.appendChild(t);
+      const c = document.createElement('div'); c.className = 'small'; box.appendChild(c);
+      el.appendChild(box);
+      requestAnimationFrame(() => make(c, n));
+    });
+  }
+
+  dash.draw('presence', el => {
+    const r = dash.data('caution_by_year');
+    if (r.status !== 'ok') return fail(el, r);
+    const rows = r.data.map(d => ({...d, year:+d.year}));
+    const pf = v => d3.format('.0f')(v) + '%';
+    panels(el, ['Winter flounder','Little skate','Fourspot flounder','Spotted hake','Silver hake','Red hake'], (c, n) =>
+      lisLines(c, [{name:n, color:C[0], points: fillYears(rows.filter(d=>d.species===n),1984,2022,'year','pct_tows_with_catch')}],
+        {height:150, yMax:100, yFmt:pf, valFmt:pf, label:`${n}: percent of tows that caught any, by year`, xDomain:[1984,2022]}));
+  });
+
+  dash.draw('seasonal', el => {
+    const r = dash.data('caution_by_season');
+    if (r.status !== 'ok') return fail(el, r);
+    const rows = r.data.map(d => ({...d, year:+d.year}));
+    panels(el, ['Silver hake','Red hake','Fourspot flounder'], (c, n) =>
+      lisLines(c, ['Spring','Fall'].map((s,i) => ({name:s, color:C[i], points: fillYears(rows.filter(d=>d.species===n && d.season===s),1984,2022,'year')})),
+        {height:150, label:`${n} mean catch per tow by year, spring and fall`, xDomain:[1984,2022]}));
+  });
+})();
+</script>
